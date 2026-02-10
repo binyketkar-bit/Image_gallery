@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura — Image Gallery</title>
+
+<style>
+/* =======================
+   Global Styles
+======================= */
+:root {
+  --bg: #0b0f14;
+  --glass: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.15);
+  --text: #eaeaea;
+  --accent: #7f9cff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: radial-gradient(circle at top, #111827, #05070c);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* =======================
+   Header
+======================= */
+header {
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+}
+
+header h1 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+header p {
+  opacity: 0.7;
+  max-width: 600px;
+  margin: 0.8rem auto 0;
+}
+
+/* =======================
+   Filter Buttons
+======================= */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.35s ease;
+}
+
+.filters button:hover,
+.filters button.active {
+  background: var(--accent);
+  color: #000;
+  transform: translateY(-2px);
+}
+
+/* =======================
+   Gallery Grid
+======================= */
+.gallery {
+  width: min(1200px, 92%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* =======================
+   Gallery Item
+======================= */
+.item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  cursor: pointer;
+  background: #000;
+}
+
+.item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  transition: transform 0.8s cubic-bezier(.19,1,.22,1),
+              filter 0.6s ease;
+}
+
+.item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.item:hover img {
+  transform: scale(1.15);
+  filter: brightness(1.1);
+}
+
+.item:hover::after {
+  opacity: 1;
+}
+
+/* =======================
+   Lightbox
+======================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 1000;
+}
+
+.lightbox.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  animation: floatIn 0.6s ease;
+}
+
+@keyframes floatIn {
+  from {
+    transform: scale(0.95) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* =======================
+   Lightbox Controls
+======================= */
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2.5rem;
+  color: #fff;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  padding: 0.6rem 1rem;
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.nav:hover {
+  background: var(--accent);
+  color: #000;
+}
+
+.prev { left: 5%; }
+.next { right: 5%; }
+
+.close {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  font-size: 2rem;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.close:hover {
+  opacity: 1;
+}
+
+/* =======================
+   Footer
+======================= */
+footer {
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+  opacity: 0.6;
+  font-size: 0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Aura</h1>
+  <p>An elegant, fluid image gallery crafted with motion, light, and calm.</p>
+</header>
+
+<div class="filters">
+  <button class="active" data-filter="all">All</button>
+  <button data-filter="nature">Nature</button>
+  <button data-filter="urban">Urban</button>
+  <button data-filter="abstract">Abstract</button>
+</div>
+
+<section class="gallery" id="gallery">
+  
+  <div class="item" data-category="nature">
+    <img src="https://picsum.photos/id/1015/800/600" alt="Nature">
+  </div>
+
+  <div class="item" data-category="nature">
+    <img src="https://picsum.photos/id/1020/800/600" alt="Nature">
+  </div>
+
+  <div class="item" data-category="nature">
+    <img src="https://picsum.photos/id/1039/800/600" alt="Nature">
+  </div>
+
+  <!-- Urban -->
+  <div class="item" data-category="urban">
+    <img src="https://picsum.photos/id/1011/800/600" alt="Urban">
+  </div>
+
+  <div class="item" data-category="urban">
+    <img src="https://picsum.photos/id/1043/800/600" alt="Urban">
+  </div>
+
+  <div class="item" data-category="urban">
+    <img src="https://picsum.photos/id/1062/800/600" alt="Urban">
+  </div>
+
+  <!-- Abstract -->
+  <div class="item" data-category="abstract">
+    <img src="https://picsum.photos/id/1025/800/600" alt="Abstract">
+  </div>
+
+  <div class="item" data-category="abstract">
+    <img src="https://picsum.photos/id/1050/800/600" alt="Abstract">
+  </div>
+
+  <div class="item" data-category="abstract">
+    <img src="https://picsum.photos/id/1069/800/600" alt="Abstract">
+  </div>
+
+  <!-- Mixed -->
+  <div class="item" data-category="nature">
+    <img src="https://picsum.photos/id/1074/800/600" alt="Nature">
+  </div>
+
+  <div class="item" data-category="urban">
+    <img src="https://picsum.photos/id/1084/800/600" alt="Urban">
+  </div>
+
+  <div class="item" data-category="abstract">
+    <img src="https://picsum.photos/id/1080/800/600" alt="Abstract">
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="close" id="close">&times;</span>
+  <span class="nav prev" id="prev">&#10094;</span>
+  <img id="lightbox-img">
+  <span class="nav next" id="next">&#10095;</span>
+</div>
+
+<footer>
+  © 2026 Aura Gallery — Fluid. Calm. Timeless.
+</footer>
+
+<script>
+/* =======================
+   Gallery Logic
+======================= */
+const items = [...document.querySelectorAll(".item")];
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+const closeBtn = document.getElementById("close");
+let currentIndex = 0;
+
+/* Open Lightbox */
+items.forEach((item, index) => {
+  item.addEventListener("click", () => {
+    currentIndex = index;
+    showImage();
+    lightbox.classList.add("active");
+  });
+});
+
+function showImage() {
+  lightboxImg.src = items[currentIndex].querySelector("img").src;
+}
+
+/* Navigation */
+prevBtn.onclick = () => {
+  currentIndex = (currentIndex - 1 + items.length) % items.length;
+  showImage();
+};
+
+nextBtn.onclick = () => {
+  currentIndex = (currentIndex + 1) % items.length;
+  showImage();
+};
+
+closeBtn.onclick = () => lightbox.classList.remove("active");
+
+/* Keyboard Support */
+document.addEventListener("keydown", e => {
+  if (!lightbox.classList.contains("active")) return;
+  if (e.key === "ArrowRight") nextBtn.click();
+  if (e.key === "ArrowLeft") prevBtn.click();
+  if (e.key === "Escape") closeBtn.click();
+});
+
+/* =======================
+   Filters
+======================= */
+const filterButtons = document.querySelectorAll(".filters button");
+
+filterButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const filter = btn.dataset.filter;
+    items.forEach(item => {
+      item.style.display =
+        filter === "all" || item.dataset.category === filter
+        ? "block"
+        : "none";
+    });
+  });
+});
+</script>
+
+</body>
+</html>
